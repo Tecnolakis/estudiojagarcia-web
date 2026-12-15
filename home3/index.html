@@ -279,13 +279,13 @@
 
       <div class="helper rv">
         <h2>¿En qué podemos ayudarle?</h2>
-        <p>Elija un tema y se abre WhatsApp con su consulta lista para enviar.</p>
+        <p>Elija un tema y se abre su correo con un mensaje dirigido al área que corresponde.</p>
         <div class="topics">
-          <a data-wa="Hola, necesito ayuda con impuestos." href="#">Impuestos <span>›</span></a>
-          <a data-wa="Hola, necesito liquidar sueldos de mis empleados." href="#">Sueldos de mis empleados <span>›</span></a>
-          <a data-wa="Hola, quiero constituir una sociedad." href="#">Armar una sociedad <span>›</span></a>
-          <a data-wa="Hola, quisiera cotizar un seguro." href="#">Cotizar un seguro <span>›</span></a>
-          <a data-wa="Hola, tengo otra consulta para el estudio." href="#">Otra consulta <span>›</span></a>
+          <a data-mail="gereza,aochetti,macosta,czaragozi" data-subject="Consulta por impuestos" href="#">Impuestos <span>›</span></a>
+          <a data-mail="egarcia,mangulo" data-subject="Consulta por sueldos" href="#">Sueldos de mis empleados <span>›</span></a>
+          <a data-mail="ldagna" data-subject="Consulta por sociedades" href="#">Armar una sociedad <span>›</span></a>
+          <a data-mail="lsarjoy,ngarcia" data-subject="Cotización de seguro" href="#">Cotizar un seguro <span>›</span></a>
+          <a data-mail="info" data-subject="Consulta al estudio" href="#">Otra consulta <span>›</span></a>
         </div>
         <small>O llámenos al <b>3468 544548</b></small>
       </div>
@@ -528,6 +528,11 @@
   document.querySelectorAll('[data-wa]').forEach(a => {
     a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(a.dataset.wa);
     a.target = '_blank'; a.rel = 'noopener';
+  });
+  // Email links per area; addresses are assembled here to keep them away from spam bots
+  document.querySelectorAll('[data-mail]').forEach(a => {
+    const to = a.dataset.mail.split(',').map(u => u + '@' + 'estudiojagarcia.com.ar').join(',');
+    a.href = 'mailto:' + to + '?subject=' + encodeURIComponent(a.dataset.subject);
   });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.1});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
