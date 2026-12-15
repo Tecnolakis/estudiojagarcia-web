@@ -63,16 +63,6 @@
   .nav ul a:not(.btn):hover{color:var(--gold-dark)}
   .nav .btn{padding:12px 20px;font-size:16px}
   .burger{display:none;background:none;border:0;font-size:28px;color:var(--green);cursor:pointer}
-  .dd{position:relative}
-  .dd>button{font:inherit;font-weight:600;color:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0}
-  .dd>button:hover{color:var(--gold-dark)}
-  .dd>button::after{content:"▾";font-size:14px}
-  .dd-menu{display:none;position:absolute;top:100%;left:-18px;padding-top:14px;z-index:60}
-  .dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}
-  .dd-menu a{display:block;width:340px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(34,55,42,.35)}
-  .dd-menu a:hover{border-color:var(--gold)}
-  .dd-menu b{display:block;color:var(--green);font-size:17px;line-height:1.3}
-  .dd-menu small{display:block;color:var(--muted);font-weight:400;font-size:15px;margin-top:4px;line-height:1.4}
 
   /* Hero */
   .hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:80px 0 90px}
@@ -126,6 +116,9 @@
   .svc li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
   .svc .more{font-weight:700;color:var(--wa-dark);font-size:17px;display:inline-flex;gap:6px;align-items:center}
   .svc .more:hover{text-decoration:underline}
+  .svc.wide{grid-column:span 3;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--green-soft);border-color:#CFDCD1}
+  .svc.wide .ic{background:#fff;margin:0}
+  .svc.wide ul{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
   .svc.star{grid-column:span 3;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--green);color:#E6E2D4;border:0}
   .svc.star .ic{background:rgba(255,255,255,.1);margin:0}
   .svc.star .ic svg{stroke:#D9D3B0}
@@ -207,14 +200,12 @@
   @media (max-width:1000px){
     .hero-grid,.why,.contact-grid{grid-template-columns:1fr;gap:44px}
     .svcs,.pains{grid-template-columns:1fr 1fr}
-    .svc.star{grid-column:span 2;grid-template-columns:1fr}
+    .svc.star,.svc.wide{grid-column:span 2;grid-template-columns:1fr}
     .who{grid-template-columns:repeat(3,1fr)}
     .trust .wrap{grid-template-columns:1fr 1fr;row-gap:34px}
     .steps{grid-template-columns:1fr}
     .nav ul{display:none;position:absolute;top:90px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line)}
     .nav ul.open{display:flex}
-    .dd-menu{display:block;position:static;padding-top:10px}
-    .dd-menu a{width:auto}
     .burger{display:block}
   }
   @media (max-width:640px){
@@ -227,7 +218,8 @@
     .hero{padding:50px 0 60px}
     section{padding:70px 0}
     .svcs,.pains,.why-list,.cards{grid-template-columns:1fr}
-    .svc.star,.card.full{grid-column:auto}
+    .svc.star,.svc.wide,.card.full{grid-column:auto}
+    .svc.wide ul{grid-template-columns:1fr}
     .who{grid-template-columns:1fr 1fr}
     .btn{width:100%}
     .helper{padding:26px 20px}
@@ -245,7 +237,7 @@
 <div class="topbar">
   <div class="wrap">
     <span class="hide-m">Lunes a viernes · 8:00 a 12:30 y 14:30 a 18:30 hs · 9 de Julio 1482, Monte Maíz</span>
-    <span>Llámenos: <a href="tel:+543468471616"><b>(03468) 471616</b></a></span>
+    <span>Llámenos: <a href="tel:+5493468544548"><b>3468 544548</b></a></span>
   </div>
 </div>
 
@@ -257,9 +249,6 @@
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#por-que">Por qué elegirnos</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
-      <li class="dd"><button type="button" aria-haspopup="true" onclick="this.parentElement.classList.toggle('open')">Herramientas</button>
-        <div class="dd-menu"><a href="../herramientas/lector-pem/"><b>Lector de Archivos PEM de Controladores Fiscales</b><small>Convierta a Excel los reportes .pem de su controlador fiscal.</small></a></div>
-      </li>
       <li><a href="#contacto">Contacto</a></li>
       <li><a class="btn btn-wa" data-wa="Hola, quisiera agendar una reunión con el Estudio García." href="#">Escribanos por WhatsApp</a></li>
     </ul>
@@ -283,7 +272,7 @@
         </ul>
         <div class="cta">
           <a class="btn btn-wa" data-wa="Hola, quisiera hacer una consulta al Estudio García." href="#"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
-          <a class="btn btn-line" href="tel:+543468471616"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>Llamar al estudio</a>
+          <a class="btn btn-line" href="tel:+5493468544548"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>Llamar al estudio</a>
         </div>
         <p class="note">Le respondemos en horario de atención, de lunes a viernes.</p>
       </div>
@@ -299,7 +288,7 @@
           <a data-wa="Hola, quisiera cotizar un seguro." href="#">Cotizar un seguro <span>›</span></a>
           <a data-wa="Hola, tengo otra consulta para el estudio." href="#">Otra consulta <span>›</span></a>
         </div>
-        <small>O llámenos al <b>(03468) 471616</b></small>
+        <small>O llámenos al <b>3468 544548</b></small>
       </div>
     </div>
   </div>
@@ -383,6 +372,15 @@
           <div class="benefit">Respaldo profesional ante bancos y terceros.</div>
           <ul><li>Auditoría de estados contables</li><li>Informes especiales</li><li>Independencia y rigor profesional</li></ul>
           <a class="more" data-wa="Hola, quisiera consultar por auditoría." href="#">Consultar ›</a>
+        </div>
+        <div class="svc wide">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5zM5 21h14"/></svg></div>
+          <div>
+            <h3>Agropecuarios</h3>
+            <div class="benefit">Usted ocúpese del campo. De los papeles, nosotros.</div>
+            <ul><li>Impuestos y contabilidad del productor</li><li>Liquidaciones de granos y hacienda</li><li>Inscripción y trámites en SISA</li><li>Planificación fiscal según la campaña</li></ul>
+          </div>
+          <a class="btn btn-green" data-wa="Hola, soy productor agropecuario y quisiera hacer una consulta." href="#">Consultar</a>
         </div>
         <div class="svc star">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0H3z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/></svg></div>
@@ -469,7 +467,7 @@
         <details open><summary>¿Puedo cambiarme de estudio contable en cualquier momento?</summary><p>Sí. Nos ocupamos de coordinar la transición y de reunir la documentación necesaria para que el cambio sea simple y usted no pierda ningún vencimiento.</p></details>
         <details><summary>¿Qué tengo que llevar a la primera reunión?</summary><p>Su CUIT, la última documentación impositiva que tenga a mano (declaraciones juradas, facturas, constancias) y sus dudas. Con eso ya podemos orientarlo.</p></details>
         <details><summary>¿Atienden monotributistas y pequeños comercios?</summary><p>Sí. Acompañamos desde monotributistas y comercios hasta empresas, productores y profesionales, con la misma dedicación.</p></details>
-        <details><summary>¿Puedo hacer consultas sin ir al estudio?</summary><p>Sí, puede escribirnos por WhatsApp o email, o llamarnos por teléfono. <span class="todo">Confirmar si atienden clientes de otras localidades.</span></p></details>
+        <details><summary>¿Puedo hacer consultas sin ir al estudio?</summary><p>Sí, puede escribirnos por WhatsApp o email, o llamarnos por teléfono. Atendemos también a clientes de otras localidades.</p></details>
         <details><summary>¿También gestionan seguros?</summary><p>Sí. Asesoramos y gestionamos seguros generales para empresas, hogares, vehículos y actividades, y lo acompañamos ante un siniestro. La gestión está a cargo de Natalia García Luhrs, Productora Asesora de Seguros matriculada ante la Superintendencia de Seguros de la Nación (Matrícula N.º 59473).</p></details>
       </div>
     </div>
@@ -482,7 +480,7 @@
       <p>Cuéntenos su situación y le decimos cómo podemos ayudarle. Sin vueltas.</p>
       <div class="cta">
         <a class="btn btn-wa" data-wa="Hola, quisiera hacer una consulta al Estudio García." href="#"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
-        <a class="btn btn-line" href="tel:+543468471616"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>(03468) 471616</a>
+        <a class="btn btn-line" href="tel:+5493468544548"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>3468 544548</a>
       </div>
     </div>
   </div>
@@ -497,8 +495,7 @@
       <div class="contact-grid rv">
         <div class="cards">
           <div class="card full"><small>Dirección</small><a href="https://www.google.com/maps/search/?api=1&query=9+de+Julio+1482,+Monte+Ma%C3%ADz,+C%C3%B3rdoba" target="_blank" rel="noopener">9 de Julio 1482 · X2659AEJ<br>Monte Maíz, Córdoba</a></div>
-          <div class="card"><small>Teléfono</small><a href="tel:+543468471616">(03468) 471616</a></div>
-          <div class="card"><small>WhatsApp</small><a data-wa="Hola, quisiera hacer una consulta al Estudio García." href="#">3468 544548</a></div>
+          <div class="card full"><small>Teléfono y WhatsApp</small><a data-wa="Hola, quisiera hacer una consulta al Estudio García." href="#">3468 544548</a></div>
           <div class="card full"><small>Email</small><a href="mailto:info@estudiojagarcia.com.ar">info@estudiojagarcia.com.ar</a></div>
           <div class="card full"><small>Horario de atención</small><span>Lunes a viernes<br>8:00 a 12:30 y 14:30 a 18:30 hs</span></div>
         </div>
@@ -517,7 +514,7 @@
 
 <a class="wa-float" data-wa="Hola, quisiera hacer una consulta al Estudio García." href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>¿Consultas?</a>
 <nav class="mbar">
-  <a href="tel:+543468471616"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><use href="#i-phone"/></svg>Llamar</a>
+  <a href="tel:+5493468544548"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><use href="#i-phone"/></svg>Llamar</a>
   <a data-wa="Hola, quisiera hacer una consulta al Estudio García." href="#"><svg viewBox="0 0 24 24" fill="#fff"><use href="#i-wa"/></svg>WhatsApp</a>
 </nav>
 
